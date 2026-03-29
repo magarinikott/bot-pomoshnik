@@ -1,0 +1,11 @@
+{
+  "networks": {
+    "vk": false
+  },
+  "connection_details": {
+    "vk": null
+  },
+  "secrets": {
+    "vk": null
+  }
+}

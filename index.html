@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulsePost</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Multi-post dashboard</p>
+          <h1>Загружай одно видео и отправляй его сразу в несколько соцсетей.</h1>
+          <p class="hero-text">
+            MVP-панель для TikTok, Instagram, VK и Pinterest. Пока с моковой
+            публикацией, но уже с реальным сценарием интерфейса.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#composer">Создать пост</a>
+            <a class="button button-secondary" href="#history">Посмотреть историю</a>
+          </div>
+        </div>
+        <section class="hero-stats" aria-label="Сводка">
+          <div class="stat-card">
+            <span class="stat-label">Подключено</span>
+            <strong id="connected-count">0/4</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Постов сегодня</span>
+            <strong id="published-today">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Последний запуск</span>
+            <strong id="last-activity">Пока пусто</strong>
+          </div>
+        </section>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel panel-networks" id="connections">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Connections</p>
+              <h2>Подключения</h2>
+            </div>
+            <button class="button button-primary" id="vk-connect-trigger" type="button">
+              Подключить VK
+            </button>
+          </div>
+          <p class="panel-note">Для VK доступно отдельное подключение сообщества с данными доступа.</p>
+          <div class="network-grid" id="network-grid"></div>
+          <div class="connection-summary" id="connection-summary"></div>
+        </section>
+
+        <section class="panel panel-composer" id="composer">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">New post</p>
+              <h2>Новый пост</h2>
+            </div>
+            <p class="panel-note">Один экран для видео, текста и выбора площадок.</p>
+          </div>
+
+          <form id="post-form" class="composer-form">
+            <label class="upload-zone" for="video-input">
+              <input id="video-input" name="video" type="file" accept="video/*" hidden />
+              <span class="upload-badge">Видео</span>
+              <strong>Перетащи файл или выбери вручную</strong>
+              <span id="upload-meta">Поддержка MVP: локальный предпросмотр и моковая публикация</span>
+            </label>
+
+            <div class="preview-card" id="preview-card" hidden>
+              <video id="video-preview" controls playsinline></video>
+              <div class="preview-copy">
+                <strong id="preview-name">Файл не выбран</strong>
+                <span id="preview-size">0 MB</span>
+              </div>
+            </div>
+
+            <label class="field">
+              <span>Текст поста</span>
+              <textarea
+                id="caption-input"
+                name="caption"
+                rows="5"
+                maxlength="2200"
+                placeholder="Напиши описание, хэштеги и короткий CTA"
+              ></textarea>
+            </label>
+
+            <fieldset class="targets">
+              <legend>Куда публиковать</legend>
+              <div class="target-list" id="target-list"></div>
+            </fieldset>
+
+            <div class="composer-footer">
+              <p id="form-message" class="form-message" aria-live="polite"></p>
+              <button type="submit" class="button button-primary button-wide">
+                Опубликовать
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel panel-history" id="history">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">History</p>
+              <h2>История публикаций</h2>
+            </div>
+            <button class="button button-ghost" id="clear-history" type="button">
+              Очистить
+            </button>
+          </div>
+
+          <div class="history-list" id="history-list">
+            <article class="empty-state">
+              <strong>Пока нет постов</strong>
+              <p>Создай первый пост, и здесь появятся статусы по каждой соцсети.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="network-card-template">
+      <button class="network-card" type="button">
+        <span class="network-accent"></span>
+        <span class="network-name"></span>
+        <span class="network-status"></span>
+      </button>
+    </template>
+
+    <template id="target-item-template">
+      <label class="target-item">
+        <input type="checkbox" />
+        <span class="target-check"></span>
+        <span class="target-copy">
+          <strong></strong>
+          <small></small>
+        </span>
+      </label>
+    </template>
+
+    <template id="history-item-template">
+      <article class="history-item">
+        <div class="history-top">
+          <div>
+            <h3></h3>
+            <p class="history-date"></p>
+          </div>
+          <span class="history-pill"></span>
+        </div>
+        <p class="history-caption"></p>
+        <div class="history-targets"></div>
+      </article>
+    </template>
+
+    <div class="modal" id="vk-modal" hidden>
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="vk-modal-title">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">VK setup</p>
+            <h2 id="vk-modal-title">Подключить VK</h2>
+          </div>
+          <button class="button button-ghost" id="vk-close-button" type="button">Закрыть</button>
+        </div>
+
+        <form id="vk-form" class="vk-form">
+          <label class="field">
+            <span>Название сообщества</span>
+            <input
+              id="vk-community-name"
+              name="communityName"
+              type="text"
+              placeholder="Например, PulsePost Studio"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>ID сообщества</span>
+            <input
+              id="vk-group-id"
+              name="groupId"
+              type="text"
+              inputmode="numeric"
+              placeholder="Например, 123456789"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Токен сообщества</span>
+            <input
+              id="vk-token"
+              name="accessToken"
+              type="password"
+              placeholder="Вставь access token VK"
+              required
+            />
+          </label>
+
+          <p class="modal-note">
+            Можно вставить числовой `group id`, `club123456` или даже ссылку на сообщество.
+          </p>
+          <p class="modal-status" id="vk-modal-status" aria-live="polite"></p>
+
+          <div class="modal-actions">
+            <button class="button button-secondary" id="vk-disconnect-button" type="button">
+              Отключить
+            </button>
+            <button class="button button-primary" id="vk-submit-button" type="submit">
+              Сохранить подключение
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

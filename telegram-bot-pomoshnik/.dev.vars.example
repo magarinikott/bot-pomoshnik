@@ -1,0 +1,5 @@
+TELEGRAM_BOT_TOKEN=replace_me
+ADMIN_TOKEN=replace_me
+PUBLIC_BASE_URL=https://example.workers.dev
+VK_CLIENT_ID=replace_me
+VK_CLIENT_SECRET=replace_me

@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+data/state.json
+
+telegram-bot-pomoshnik/.dev.vars
+telegram-bot-pomoshnik/.wrangler/
+
+node_modules/

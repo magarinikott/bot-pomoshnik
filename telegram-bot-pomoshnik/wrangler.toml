@@ -1,0 +1,7 @@
+name = "botpomoshnik"
+main = "src/worker.js"
+compatibility_date = "2026-03-23"
+
+[[kv_namespaces]]
+binding = "BOT_STATE"
+id = "7149a0a971ab452ca426bad1b5fbe6d3"
